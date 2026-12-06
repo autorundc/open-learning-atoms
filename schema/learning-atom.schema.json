@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/autorundc/open-learning-atoms/schema/learning-atom.schema.json",
+  "title": "Open Learning Atom",
+  "description": "A source-grounded learning unit. Course-specific fields are optional because they depend on learner and course context.",
+  "type": "object",
+  "required": ["id", "concepto_central", "contenido", "fuente", "tipo_conocimiento", "requiere_validacion_experto"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "concepto_central": { "type": "string", "minLength": 10 },
+    "contenido": { "type": "string", "minLength": 40 },
+    "fuente": { "type": "string", "minLength": 1, "description": "A citation, stable URL, or source passage identifier." },
+    "tipo_conocimiento": { "enum": ["declarativo", "procedimental", "conceptual", "actitudinal"] },
+    "requiere_validacion_experto": { "type": "boolean" },
+    "notas_ambiguedad": { "type": "string" },
+    "objetivo_aprendizaje": { "type": "string", "minLength": 8 },
+    "nivel_bloom": { "enum": ["recordar", "comprender", "aplicar", "analizar", "evaluar", "crear"] },
+    "paradigma_recomendado": { "enum": ["conductista", "cognitivista", "constructivista"] },
+    "justificacion_paradigma": { "type": "string", "minLength": 10 },
+    "prerrequisitos": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "tipo_interaccion": { "enum": ["directa", "indirecta"] },
+    "item_evaluacion": {
+      "type": "object",
+      "required": ["pregunta", "respuesta_esperada", "alineado_a_objetivo"],
+      "properties": {
+        "pregunta": { "type": "string", "minLength": 5 },
+        "respuesta_esperada": { "type": "string", "minLength": 1 },
+        "alineado_a_objetivo": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

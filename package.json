@@ -1,0 +1,14 @@
+{
+  "name": "open-learning-atoms",
+  "version": "0.1.0",
+  "description": "Experimental, source-grounded learning atom schema and transparent QA checks.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
