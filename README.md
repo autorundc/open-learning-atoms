@@ -1,6 +1,6 @@
 # Open Learning Atoms
 
-An open, experimental toolkit for representing source-grounded learning units and checking a small set of quality conditions before they are used in a course.
+Open Learning Atoms is an open toolkit for creating, validating, and reusing learning units traceable to their sources, with transparent quality checks and without exposing the private logic of a learning product.
 
 ## Why this exists
 
@@ -44,6 +44,15 @@ Use the schema in `schema/learning-atom.schema.json` to validate a record, then 
 ## Evidence and limits
 
 The approach is being evaluated through controlled comparisons. Results vary by content type, and this repository makes no claim of superior learning outcomes. See [`docs/EVALUATION.md`](docs/EVALUATION.md) before using it for research or production decisions.
+
+## How the research is reflected
+
+- **Traceability and source rights:** `provenencia`, `atom-source-provenance`, and `auditCorpus()` make source review and public-release suitability explicit.
+- **Constructive alignment:** the pedagogical layer remains separate from content and is guided by `atom-pedagogical-alignment`; automated checks do not replace expert review.
+- **Reliable evolution:** tests, deterministic audit findings, and `atom-schema-release` keep schema changes inspectable and backward-conscious.
+- **Public-safe openness:** `docs/PUBLIC_SCOPE.md` and the release checks separate generalizable methods from private sources, client data, prompts, commercial workflows, and proprietary orchestration.
+
+The repository adopts the useful parts of the reviewed skill patterns—provenance, contracts, test-first changes, verification, accessibility-ready product thinking, and security review—while keeping the implementation intentionally small and portable.
 
 ## License
 
