@@ -1,5 +1,5 @@
-import { auditCorpus } from '../lib/audit.js';
-import { examples } from './examples.js';
+const { auditCorpus } = window.openLearningAtoms;
+const examples = window.openLearningAtomExamples;
 
 const select = document.querySelector('#examples');
 const input = document.querySelector('#atom-input');
