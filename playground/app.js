@@ -1,4 +1,4 @@
-import { auditCorpus } from './audit.js';
+import { auditCorpus } from '../lib/audit.js';
 import { examples } from './examples.js';
 
 const select = document.querySelector('#examples');
