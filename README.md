@@ -17,7 +17,7 @@ The toolkit is intended for adult and professional learning, but it does not cla
 - A concise theory note with links to the underlying literature.
 - Public-release provenance fields and corpus-level audit signals.
 - Repository-local skills for source handling, alignment, corpus QA, and schema releases.
-- A browser-local playground and a human-review rubric for trying the model without a backend.
+- A browser-local, English/Spanish playground with grouped plain-language review signals and a human-review rubric.
 
 ## What is deliberately not included
 

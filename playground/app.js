@@ -1,35 +1,17 @@
 const { auditCorpus } = window.openLearningAtoms;
 const examples = window.openLearningAtomExamples;
-
-const select = document.querySelector('#examples');
-const input = document.querySelector('#atom-input');
-const findings = document.querySelector('#findings');
-const summary = document.querySelector('#summary');
-const status = document.querySelector('#status');
-
-examples.forEach((example, index) => select.add(new Option(example.label, index)));
-function loadExample() { input.value = JSON.stringify(examples[Number(select.value)].atom, null, 2); runAudit(); }
-function setStatus(text, kind = '') { status.textContent = text; status.className = `status ${kind}`; }
-function runAudit() {
-  findings.replaceChildren();
-  let parsed;
-  try { parsed = JSON.parse(input.value); } catch (error) { summary.textContent = `Invalid JSON: ${error.message}`; setStatus('Fix JSON', 'error'); return; }
-  const atoms = Array.isArray(parsed) ? parsed : [parsed];
-  const result = auditCorpus(atoms);
-  summary.textContent = `${result.summary.atoms} atom${result.summary.atoms === 1 ? '' : 's'} · ${result.summary.errors} error${result.summary.errors === 1 ? '' : 's'} · ${result.summary.warnings} warning${result.summary.warnings === 1 ? '' : 's'} · ${result.corpus.distinctSources} distinct source${result.corpus.distinctSources === 1 ? '' : 's'}.`;
-  setStatus(result.summary.errors ? 'Review required' : result.summary.warnings ? 'Needs review' : 'No findings', result.summary.errors ? 'error' : result.summary.warnings ? 'review' : 'ok');
-  if (!result.findings.length) findings.innerHTML = '<li class="ok">No deterministic findings. Confirm factual accuracy, rights and pedagogy with an appropriate human reviewer.</li>';
-  for (const finding of result.findings) {
-    const item = document.createElement('li');
-    const code = document.createElement('span');
-    code.className = 'finding-code';
-    code.textContent = `${finding.id} · ${finding.code}`;
-    item.className = finding.severity;
-    item.append(code, document.createTextNode(finding.detail));
-    findings.append(item);
-  }
-}
-document.querySelector('#load-example').addEventListener('click', loadExample);
-document.querySelector('#validate').addEventListener('click', runAudit);
-document.querySelector('#format-json').addEventListener('click', () => { try { input.value = JSON.stringify(JSON.parse(input.value), null, 2); } catch { setStatus('Fix JSON', 'error'); } });
-loadExample();
+const $ = (s) => document.querySelector(s);
+const select = $('#examples'), input = $('#atom-input'), findings = $('#findings'), summary = $('#summary'), status = $('#status'), nextStep = $('#next-step');
+let lang = 'es';
+const text = {
+  es: { navTry:'Probar', navMethod:'Método', navBoundary:'Límite público', eyebrow:'Esquema abierto · revisión local · criterio humano', heroTitle:'Revisa unidades de aprendizaje antes de usarlas.', heroLede:'Pega un átomo o una colección y recibe señales claras. El contenido no sale de este navegador.', heroCta:'Abrir playground', principleOneTitle:'Con fuente', principleOneText:'Cada átomo conserva el material del que depende.', principleTwoTitle:'Señales claras', principleTwoText:'Las alertas dicen qué revisar; no certifican calidad.', principleThreeTitle:'Privado por defecto', principleThreeText:'Tu borrador se queda en este navegador.', workspaceEyebrow:'Playground local', workspaceTitle:'Revisa un átomo o una colección.', workspaceText:'Elige un ejemplo ficticio o pega JSON. Nada se sube, guarda ni envía a terceros.', exampleLabel:'Ejemplo ficticio', loadExample:'Cargar ejemplo', formatJson:'Ordenar JSON', editorLabel:'Átomo de aprendizaje (JSON)', editorHelp:'Usa un objeto o una lista de objetos.', validate:'Revisar localmente', resultsTitle:'Qué significa esto', ready:'Listo para revisión interna', error:'Requiere corrección', clean:'Sin alertas automáticas', rights:'Confirma derechos de las fuentes', blocked:'No publicar como ejemplo abierto', general:'Revisa estos campos', internal:'Puede avanzar a revisión humana. No publiques las fuentes hasta confirmar sus derechos.', cleanText:'No hay alertas automáticas. Aun así, valida hechos, derechos y pedagogía con la persona responsable.', summary:(r,c)=>`${r.atoms} átomos · ${r.errors} errores · ${r.warnings} alertas · ${c.distinctSources} fuentes distintas.` },
+  en: { navTry:'Try it', navMethod:'Method', navBoundary:'Public boundary', eyebrow:'Open schema · local review · human judgment', heroTitle:'Review learning units before you use them.', heroLede:'Paste an atom or collection and receive clear signals. Content stays in this browser.', heroCta:'Open playground', principleOneTitle:'Source-grounded', principleOneText:'Every atom preserves the material it depends on.', principleTwoTitle:'Clear signals', principleTwoText:'Findings say what to review; they never certify quality.', principleThreeTitle:'Private by default', principleThreeText:'Your draft stays in this browser.', workspaceEyebrow:'Local playground', workspaceTitle:'Review one atom or a collection.', workspaceText:'Choose a fictional example or paste JSON. Nothing is uploaded, stored or sent to third parties.', exampleLabel:'Fictional example', loadExample:'Load example', formatJson:'Format JSON', editorLabel:'Learning atom JSON', editorHelp:'Use one object or an array of objects.', validate:'Review locally', resultsTitle:'What this means', ready:'Ready for internal review', error:'Needs correction', clean:'No automated findings', rights:'Confirm source rights', blocked:'Do not publish as a public example', general:'Review these fields', internal:'It can proceed to human review. Do not publish sources until rights are confirmed.', cleanText:'There are no automated findings. Still validate facts, rights and pedagogy with the responsible reviewer.', summary:(r,c)=>`${r.atoms} atoms · ${r.errors} errors · ${r.warnings} alerts · ${c.distinctSources} distinct sources.` }
+};
+const t = (k) => text[lang][k];
+examples.forEach((example, i) => select.add(new Option(example.label, i)));
+function setStatus(value, kind) { status.textContent = value; status.className = `status ${kind}`; }
+function group(title, count, body, kind='warning') { const li=document.createElement('li'), h=document.createElement('span'); li.className=kind; h.className='finding-code'; h.textContent=`${title} · ${count}`; li.append(h, document.createTextNode(body)); findings.append(li); }
+function audit() { findings.replaceChildren(); nextStep.textContent=''; let value; try { value=JSON.parse(input.value); } catch(e) { summary.textContent=`${lang==='es'?'El JSON necesita corrección':'JSON needs correction'}: ${e.message}`; setStatus(t('error'),'error'); return; } const atoms=Array.isArray(value)?value:[value], result=auditCorpus(atoms), groups={}; result.findings.forEach(f=>{const k=f.code==='SOURCE_RIGHTS_UNVERIFIED'?'rights':f.code==='PUBLIC_EXAMPLE_BLOCKED'?'blocked':'general';groups[k]=(groups[k]||0)+1;}); summary.textContent=t('summary')(result.summary,result.corpus); if(result.summary.errors){setStatus(t('error'),'error');nextStep.textContent=t('internal');} else if(result.summary.warnings){setStatus(t('ready'),'review');nextStep.textContent=t('internal');} else {setStatus(t('clean'),'ok');nextStep.textContent=t('cleanText');} if(groups.rights)group(t('rights'),groups.rights,lang==='es'?'Hay fuentes cuyo permiso de reutilización todavía debe confirmarse.':'Some sources still need confirmed reuse rights.'); if(groups.blocked)group(t('blocked'),groups.blocked,lang==='es'?'Estos átomos son internos; no los agregues como ejemplos al repositorio abierto.':'These atoms are internal; do not add them as examples to the open repository.'); if(groups.general)group(t('general'),groups.general,lang==='es'?'Revisa los campos señalados antes de continuar.':'Review the flagged fields before continuing.',result.summary.errors?'error':'warning'); }
+function translate() { document.querySelectorAll('[data-i18n]').forEach(n=>n.textContent=t(n.dataset.i18n)); $('#lang-es').setAttribute('aria-pressed',lang==='es'); $('#lang-en').setAttribute('aria-pressed',lang==='en'); audit(); }
+function load(){input.value=JSON.stringify(examples[Number(select.value)].atom,null,2);audit();}
+$('#load-example').addEventListener('click',load); $('#validate').addEventListener('click',audit); $('#format-json').addEventListener('click',()=>{try{input.value=JSON.stringify(JSON.parse(input.value),null,2);audit();}catch{setStatus(t('error'),'error');}}); $('#lang-es').addEventListener('click',()=>{lang='es';translate();}); $('#lang-en').addEventListener('click',()=>{lang='en';translate();}); load();
