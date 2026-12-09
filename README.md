@@ -17,6 +17,7 @@ The toolkit is intended for adult and professional learning, but it does not cla
 - A concise theory note with links to the underlying literature.
 - Public-release provenance fields and corpus-level audit signals.
 - Repository-local skills for source handling, alignment, corpus QA, and schema releases.
+- A browser-local playground and a human-review rubric for trying the model without a backend.
 
 ## What is deliberately not included
 
@@ -28,7 +29,10 @@ Requires Node.js 20 or later.
 
 ```bash
 npm test
+npm run build:playground
 ```
+
+Open `playground/dist/index.html` through a local static server to use the browser-local validator. The playground processes entries in the browser and does not transmit them.
 
 Use the schema in `schema/learning-atom.schema.json` to validate a record, then run `auditAtoms()` from `lib/audit.js` to surface transparent QA findings. Use `auditCorpus()` for aggregate provenance and source-reuse signals. Neither function certifies factual accuracy, pedagogy, licensing, or safety.
 

@@ -6,7 +6,8 @@
   "private": false,
   "license": "MIT",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build:playground": "node scripts/build-playground.mjs"
   },
   "engines": {
     "node": ">=20"

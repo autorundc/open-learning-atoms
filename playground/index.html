@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A browser-local validator for source-grounded learning atoms.">
+    <title>Open Learning Atoms — Playground</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">Open Learning Atoms</a>
+      <nav aria-label="Primary navigation"><a href="#playground">Try it</a><a href="#method">Method</a><a href="#boundary">Public boundary</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Open schema · local validation · human review</p>
+        <h1>Make learning units inspectable before they travel.</h1>
+        <p class="lede">Create or paste a learning atom, then inspect deterministic findings for traceability, provenance and pedagogical alignment. Your content stays in this browser.</p>
+        <a class="button" href="#playground">Open the playground</a>
+      </section>
+      <section class="principles" aria-label="What this tool does">
+        <article><strong>Source-grounded</strong><span>Every atom identifies the material it depends on.</span></article>
+        <article><strong>Transparent checks</strong><span>Findings explain what to review; they never certify quality.</span></article>
+        <article><strong>Portable by design</strong><span>JSON Schema and plain JavaScript keep the model easy to adopt.</span></article>
+      </section>
+      <section id="playground" class="workspace" aria-labelledby="workspace-title">
+        <div class="section-intro"><p class="eyebrow">Browser-local playground</p><h2 id="workspace-title">Validate one atom or an entire collection.</h2><p>Choose a fictional example or paste a JSON array. Nothing is uploaded, stored, or sent to a third party.</p></div>
+        <div class="toolbar"><label for="examples">Fictional example</label><select id="examples"></select><button id="load-example" class="secondary">Load example</button><button id="format-json" class="text-button">Format JSON</button></div>
+        <div class="editor-grid">
+          <div><label for="atom-input">Learning atom JSON</label><textarea id="atom-input" spellcheck="false" aria-describedby="editor-help"></textarea><p id="editor-help" class="hint">Use a single object or an array of objects.</p><button id="validate" class="button">Validate locally</button></div>
+          <section class="results" aria-live="polite" aria-labelledby="results-title"><div class="result-heading"><h3 id="results-title">Review findings</h3><span id="status" class="status">Awaiting input</span></div><div id="summary" class="summary">Load an example to see the audit.</div><ul id="findings" class="findings"></ul></section>
+        </div>
+      </section>
+      <section id="method" class="method"><p class="eyebrow">A practical protocol</p><h2>Useful without pretending to automate judgment.</h2><ol><li><strong>Ground:</strong> preserve a non-sensitive, stable source reference.</li><li><strong>Align:</strong> connect observable objectives and assessment only when course context is known.</li><li><strong>Inspect:</strong> resolve deterministic findings and request expert review where the subject demands it.</li></ol></section>
+      <section id="boundary" class="boundary"><p class="eyebrow">Open, with boundaries</p><h2>Methods can be public. Operational advantage can remain private.</h2><p>This toolkit excludes client data, private sources, prompts, commercial workflows and proprietary orchestration. Contribute generalized rules and fictional fixtures instead.</p><a href="https://github.com/autorundc/open-learning-atoms/blob/main/docs/PUBLIC_SCOPE.md">Read the public contribution boundary</a></section>
+    </main>
+    <footer><span>Experimental toolkit. Findings are not approval.</span><a href="https://github.com/autorundc/open-learning-atoms">Repository documentation</a></footer>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
