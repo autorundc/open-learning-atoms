@@ -3,6 +3,11 @@
   "concepto_central": "Hand hygiene reduces the spread of germs that can cause illness.",
   "contenido": "Hand hygiene helps reduce the spread of germs. This atom is an illustrative record only; it does not replace current public-health guidance or local protocols.",
   "fuente": "Illustrative example; verify against current public-health guidance before instructional use.",
+  "provenencia": {
+    "referencia_estable": "Illustrative-only record; it is not a clinical source.",
+    "estado_derechos": "licencia-abierta",
+    "apta_para_ejemplo_publico": true
+  },
   "tipo_conocimiento": "conceptual",
   "requiere_validacion_experto": true,
   "notas_ambiguedad": "The example intentionally avoids procedural or medical claims.",

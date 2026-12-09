@@ -10,6 +10,17 @@
     "concepto_central": { "type": "string", "minLength": 10 },
     "contenido": { "type": "string", "minLength": 40 },
     "fuente": { "type": "string", "minLength": 1, "description": "A citation, stable URL, or source passage identifier." },
+    "provenencia": {
+      "type": "object",
+      "description": "Optional public-release metadata. Do not place client names, private repository paths, credentials, or proprietary source text here.",
+      "required": ["referencia_estable", "estado_derechos", "apta_para_ejemplo_publico"],
+      "properties": {
+        "referencia_estable": { "type": "string", "minLength": 1, "description": "A public URL, DOI, citation, or non-sensitive source identifier." },
+        "estado_derechos": { "enum": ["dominio-publico", "licencia-abierta", "permiso-documentado", "uso-justo-o-excepcion", "sin-verificar"] },
+        "apta_para_ejemplo_publico": { "type": "boolean", "description": "Whether this record may be committed as a public example." }
+      },
+      "additionalProperties": false
+    },
     "tipo_conocimiento": { "enum": ["declarativo", "procedimental", "conceptual", "actitudinal"] },
     "requiere_validacion_experto": { "type": "boolean" },
     "notas_ambiguedad": { "type": "string" },

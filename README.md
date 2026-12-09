@@ -15,6 +15,8 @@ The toolkit is intended for adult and professional learning, but it does not cla
 - A public, fictional example and a test suite.
 - An evaluation protocol for comparing learning-unit approaches fairly.
 - A concise theory note with links to the underlying literature.
+- Public-release provenance fields and corpus-level audit signals.
+- Repository-local skills for source handling, alignment, corpus QA, and schema releases.
 
 ## What is deliberately not included
 
@@ -28,7 +30,7 @@ Requires Node.js 20 or later.
 npm test
 ```
 
-Use the schema in `schema/learning-atom.schema.json` to validate a record, then run `auditAtoms()` from `lib/audit.js` to surface transparent QA findings.
+Use the schema in `schema/learning-atom.schema.json` to validate a record, then run `auditAtoms()` from `lib/audit.js` to surface transparent QA findings. Use `auditCorpus()` for aggregate provenance and source-reuse signals. Neither function certifies factual accuracy, pedagogy, licensing, or safety.
 
 ## Design principles
 
@@ -37,6 +39,7 @@ Use the schema in `schema/learning-atom.schema.json` to validate a record, then 
 3. **Context matters.** The source-grounded content layer is separate from the course-specific pedagogical layer.
 4. **Auditable quality checks.** Deterministic checks are findings, not automated approval.
 5. **Expert review.** Domain experts remain responsible for accuracy in specialized, legal, medical, safety, or regulated content.
+6. **Public boundary.** The public toolkit contains no client data, private sources, prompts, credentials, or proprietary orchestration. See [`docs/PUBLIC_SCOPE.md`](docs/PUBLIC_SCOPE.md).
 
 ## Evidence and limits
 
